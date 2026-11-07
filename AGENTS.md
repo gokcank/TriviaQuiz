@@ -42,6 +42,8 @@ Offline Turkish-language trivia game for Android (`com.gokcank.triviaquiz`) with
 - v1.2.1 (`versionCode = 5`, 2026-08-26): Play Console maintenance release. Nothing in progress.
 
 ## Open items
+- Debug builds serve live ads when live AdMob IDs are in `local.properties` (contradicts the rule above):
+  force Google test IDs in debug.
 - Shelved ideas, only on request: remove-ads purchase, coin economy, more questions, English question bank.
 - No automated tests yet.
 
