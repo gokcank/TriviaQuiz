@@ -39,6 +39,7 @@ Offline Turkish-language trivia game for Android (`com.gokcank.triviaquiz`) with
   other agent's active area.
 
 ## Status (as of 2026-11-07)
+- Project status: **maintenance** (set 2026-11-18; source of truth: the brain page).
 - v1.2.1 (`versionCode = 5`, 2026-08-26): Play Console maintenance release. Nothing in progress.
 
 ## Open items
