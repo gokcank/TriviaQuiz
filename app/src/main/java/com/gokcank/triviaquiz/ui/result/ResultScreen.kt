@@ -1,8 +1,6 @@
 package com.gokcank.triviaquiz.ui.result
 
-import android.app.Activity
 import android.content.Intent
-import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -23,7 +21,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.gokcank.triviaquiz.ads.InterstitialAdManager
 import com.gokcank.triviaquiz.data.SettingsRepository
 import com.gokcank.triviaquiz.theme.TriviaTheme
 import com.gokcank.triviaquiz.ui.components.StatCard
@@ -57,11 +54,9 @@ fun ResultScreen(
     val percentage = if (total > 0) score.toFloat() / total else 0f
     val wrong = total - score - skipped
 
-    val activity = LocalActivity.current
     val context = LocalContext.current
     var showReviewSheet by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
-        activity?.let { InterstitialAdManager.onGameFinished(it) }
         val soundOn = SettingsRepository(context).soundEnabled.first()
         if (soundOn && (percentage >= 0.5f || isTwoPlayer)) {
             val feedback = FeedbackManager(context)
@@ -351,7 +346,7 @@ fun ResultScreen(
                 )
             }
 
-            Spacer(Modifier.height(72.dp))
+            Spacer(Modifier.navigationBarsPadding().height(24.dp))
         }
 
         if (showReviewSheet) {

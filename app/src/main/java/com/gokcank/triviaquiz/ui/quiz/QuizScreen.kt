@@ -1,8 +1,6 @@
 package com.gokcank.triviaquiz.ui.quiz
 
-import android.app.Activity
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.*
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -33,8 +31,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.gokcank.triviaquiz.ads.BannerAd
-import com.gokcank.triviaquiz.ads.RewardedAdManager
 import com.gokcank.triviaquiz.theme.TriviaTheme
 import com.gokcank.triviaquiz.util.appViewModel
 
@@ -68,7 +64,6 @@ fun QuizScreen(
     var navigated by rememberSaveable { mutableStateOf(false) }
     var showExitDialog by remember { mutableStateOf(false) }
     var showReportDialog by remember { mutableStateOf(false) }
-    val activity = LocalActivity.current
 
     LaunchedEffect(Unit) {
         val cat = if (categoryName == "Tüm Kategoriler") null else categoryName
@@ -168,15 +163,6 @@ fun QuizScreen(
                         quizViewModel.pauseTimer()
                         showReportDialog = true
                     },
-                    onRewardedJoker   = { type ->
-                        val act = activity ?: return@PlayingContent
-                        quizViewModel.pauseTimer()
-                        RewardedAdManager.show(
-                            activity = act,
-                            onReward = { quizViewModel.grantExtraJoker(type) },
-                            onClosed = { quizViewModel.resumeTimer() }
-                        )
-                    },
                     onBack            = { showExitDialog = true }
                 )
 
@@ -205,12 +191,6 @@ fun QuizScreen(
             }
             is QuizUiState.Finished -> Unit
         }
-
-        BannerAd(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .navigationBarsPadding()
-        )
     }
 }
 
@@ -223,7 +203,6 @@ private fun PlayingContent(
     onSkip: () -> Unit,
     onToggleFavorite: () -> Unit,
     onReport: () -> Unit,
-    onRewardedJoker: (JokerType) -> Unit,
     onBack: () -> Unit
 ) {
     val q = state.currentQuestion
@@ -387,36 +366,29 @@ private fun PlayingContent(
 
         // ── Jokerler (Sadece Tek Kişilik Modda) ───────────────────────────
         if (!state.isTwoPlayer) {
-            val rewardedReady by RewardedAdManager.isReady.collectAsStateWithLifecycle()
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 JokerButton(
-                    label           = "50:50",
-                    count           = state.fiftyFiftyLeft,
-                    enabled         = state.fiftyFiftyLeft > 0 && !state.isAnswerRevealed && state.removedAnswers.isEmpty(),
-                    rewardedMode    = state.fiftyFiftyLeft <= 0 && rewardedReady && !state.isAnswerRevealed,
-                    modifier        = Modifier.weight(1f),
-                    onClick         = onFiftyFifty,
-                    onRewardedClick = { onRewardedJoker(JokerType.FIFTY_FIFTY) }
+                    label    = "50:50",
+                    count    = state.fiftyFiftyLeft,
+                    enabled  = state.fiftyFiftyLeft > 0 && !state.isAnswerRevealed && state.removedAnswers.isEmpty(),
+                    modifier = Modifier.weight(1f),
+                    onClick  = onFiftyFifty
                 )
                 if (state.timed) {
                     JokerButton(
-                        label           = "⏱ +15",
-                        count           = state.extraTimeLeft,
-                        enabled         = state.extraTimeLeft > 0 && !state.isAnswerRevealed,
-                        rewardedMode    = state.extraTimeLeft <= 0 && rewardedReady && !state.isAnswerRevealed,
-                        modifier        = Modifier.weight(1f),
-                        onClick         = onExtraTime,
-                        onRewardedClick = { onRewardedJoker(JokerType.EXTRA_TIME) }
+                        label    = "⏱ +15",
+                        count    = state.extraTimeLeft,
+                        enabled  = state.extraTimeLeft > 0 && !state.isAnswerRevealed,
+                        modifier = Modifier.weight(1f),
+                        onClick  = onExtraTime
                     )
                 }
                 JokerButton(
-                    label           = "⏭ Geç",
-                    count           = state.skipLeft,
-                    enabled         = state.skipLeft > 0 && !state.isAnswerRevealed,
-                    rewardedMode    = state.skipLeft <= 0 && rewardedReady && !state.isAnswerRevealed,
-                    modifier        = Modifier.weight(1f),
-                    onClick         = onSkip,
-                    onRewardedClick = { onRewardedJoker(JokerType.SKIP) }
+                    label    = "⏭ Geç",
+                    count    = state.skipLeft,
+                    enabled  = state.skipLeft > 0 && !state.isAnswerRevealed,
+                    modifier = Modifier.weight(1f),
+                    onClick  = onSkip
                 )
             }
             Spacer(Modifier.height(16.dp))
@@ -451,7 +423,7 @@ private fun PlayingContent(
             }
         }
 
-        Spacer(Modifier.height(72.dp))
+        Spacer(Modifier.navigationBarsPadding().height(24.dp))
     }
 }
 
@@ -646,22 +618,11 @@ private fun JokerButton(
     label: String,
     count: Int,
     enabled: Boolean,
-    rewardedMode: Boolean,
     modifier: Modifier = Modifier,
-    onClick: () -> Unit,
-    onRewardedClick: () -> Unit
+    onClick: () -> Unit
 ) {
-    val isClickable = enabled || rewardedMode
-    val bgColor = when {
-        rewardedMode -> TriviaTheme.colors.gold.copy(alpha = 0.15f)
-        enabled      -> TriviaTheme.colors.card
-        else         -> TriviaTheme.colors.card.copy(alpha = 0.4f)
-    }
-    val borderColor = when {
-        rewardedMode -> TriviaTheme.colors.gold
-        enabled      -> TriviaTheme.colors.cardBorder
-        else         -> TriviaTheme.colors.cardBorder.copy(alpha = 0.3f)
-    }
+    val bgColor = if (enabled) TriviaTheme.colors.card else TriviaTheme.colors.card.copy(alpha = 0.4f)
+    val borderColor = if (enabled) TriviaTheme.colors.cardBorder else TriviaTheme.colors.cardBorder.copy(alpha = 0.3f)
 
     Box(
         modifier = modifier
@@ -669,31 +630,28 @@ private fun JokerButton(
             .background(bgColor)
             .border(1.dp, borderColor, RoundedCornerShape(12.dp))
             .clickable(
-                enabled           = isClickable,
+                enabled           = enabled,
                 indication        = null,
-                interactionSource = remember { MutableInteractionSource() }
-            ) { if (rewardedMode) onRewardedClick() else onClick() }
+                interactionSource = remember { MutableInteractionSource() },
+                onClick           = onClick
+            )
             .padding(vertical = 10.dp),
         contentAlignment = Alignment.Center
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text       = label,
-                color      = if (rewardedMode) TriviaTheme.colors.gold else if (enabled) TriviaTheme.colors.textPrimary else TriviaTheme.colors.textMuted,
+                color      = if (enabled) TriviaTheme.colors.textPrimary else TriviaTheme.colors.textMuted,
                 fontWeight = FontWeight.SemiBold,
                 fontSize   = 13.sp
             )
             Spacer(Modifier.width(4.dp))
-            if (rewardedMode) {
-                Text(text = "🎬", fontSize = 11.sp)
-            } else {
-                Text(
-                    text       = "($count)",
-                    color      = if (count > 0) TriviaTheme.colors.accent else TriviaTheme.colors.textMuted,
-                    fontSize   = 12.sp,
-                    fontWeight = FontWeight.Bold
-                )
-            }
+            Text(
+                text       = "($count)",
+                color      = if (count > 0) TriviaTheme.colors.accent else TriviaTheme.colors.textMuted,
+                fontSize   = 12.sp,
+                fontWeight = FontWeight.Bold
+            )
         }
     }
 }

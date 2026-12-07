@@ -30,8 +30,6 @@ import kotlinx.serialization.Serializable
 
 // ── Model ──────────────────────────────────────────────────────────────────────
 
-enum class JokerType { FIFTY_FIFTY, EXTRA_TIME, SKIP }
-
 data class QuizQuestion(
     val question: String,
     val shuffledAnswers: List<String>,
@@ -367,17 +365,6 @@ class QuizViewModel(application: Application) : AndroidViewModel(application) {
     fun resumeTimer() {
         val cur = _state.value as? QuizUiState.Playing ?: return
         if (cur.timed && !cur.isTransferringTurn && !cur.isAnswerRevealed) startTimer()
-    }
-
-    fun grantExtraJoker(type: JokerType) {
-        _state.update { s ->
-            if (s !is QuizUiState.Playing || s.isTwoPlayer) return@update s
-            when (type) {
-                JokerType.FIFTY_FIFTY -> s.copy(fiftyFiftyLeft = s.fiftyFiftyLeft + 1)
-                JokerType.EXTRA_TIME  -> s.copy(extraTimeLeft  = s.extraTimeLeft  + 1)
-                JokerType.SKIP        -> s.copy(skipLeft        = s.skipLeft        + 1)
-            }
-        }
     }
 
     fun useSkip() {

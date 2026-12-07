@@ -1,7 +1,6 @@
 package com.gokcank.triviaquiz.ui.about
 
 import android.content.Intent
-import com.gokcank.triviaquiz.ads.BannerAd
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -110,13 +109,8 @@ fun AboutScreen(
                 }
             }
 
-            Spacer(Modifier.height(72.dp))
+            Spacer(Modifier.navigationBarsPadding().height(24.dp))
         }
-        BannerAd(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-        )
     }
 }
 

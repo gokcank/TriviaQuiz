@@ -1,6 +1,5 @@
 package com.gokcank.triviaquiz.ui.main
 
-import android.app.Activity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.core.Spring
@@ -32,7 +31,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gokcank.triviaquiz.Quiz
-import com.gokcank.triviaquiz.ads.BannerAd
 import com.gokcank.triviaquiz.data.model.CATEGORIES
 import com.gokcank.triviaquiz.data.model.Category
 import com.gokcank.triviaquiz.data.model.displayName
@@ -283,16 +281,8 @@ fun MainScreen(
                 }
             )
 
-            // Banner yüksekliği kadar alt boşluk (banner içeriği gizlemez)
-            Spacer(Modifier.height(72.dp))
+            Spacer(Modifier.navigationBarsPadding().height(24.dp))
         }
-
-        // ── Alt: Banner Reklamı ───────────────────────────────────────────
-        BannerAd(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-        )
 
         // ── Sağ Üst: Favoriler & Ayarlar & Hakkında ─────────────────────
         Row(

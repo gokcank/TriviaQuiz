@@ -29,16 +29,6 @@ android {
         versionCode = 5
         versionName = "1.2.1"
 
-        // AdMob — gerçek ID'ler local.properties'te; yoksa Google'ın resmî test ID'leri
-        manifestPlaceholders["admobAppId"] =
-            secret("ADMOB_APP_ID", "ca-app-pub-3940256099942544~3347511713")
-        buildConfigField("String", "ADMOB_BANNER_ID",
-            "\"${secret("ADMOB_BANNER_ID", "ca-app-pub-3940256099942544/6300978111")}\"")
-        buildConfigField("String", "ADMOB_INTERSTITIAL_ID",
-            "\"${secret("ADMOB_INTERSTITIAL_ID", "ca-app-pub-3940256099942544/1033173712")}\"")
-        buildConfigField("String", "ADMOB_REWARDED_ID",
-            "\"${secret("ADMOB_REWARDED_ID", "ca-app-pub-3940256099942544/5224354917")}\"")
-
         // Play Games Services — kimlikler local.properties'te; yoksa özellik kendini kapatır.
         // Sayısal APP_ID meta-data'ya doğrudan yazılamaz (aapt int'e çevirir, SDK string
         // bekler ve çöker) → @string kaynağı üzerinden verilir.
@@ -153,9 +143,6 @@ dependencies {
 
   // Ayarlar kalıcılığı
   implementation(libs.androidx.datastore.preferences)
-
-  // Reklamlar — Google Mobile Ads (UMP dahil)
-  implementation(libs.play.services.ads)
 
   // Play Games Services v2 — başarımlar + liderlik tabloları
   implementation(libs.play.services.games.v2)

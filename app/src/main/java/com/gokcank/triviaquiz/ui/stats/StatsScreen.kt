@@ -26,7 +26,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.gokcank.triviaquiz.ads.BannerAd
 import com.gokcank.triviaquiz.data.CategoryStat
 import com.gokcank.triviaquiz.games.PlayGamesManager
 import com.gokcank.triviaquiz.theme.TriviaTheme
@@ -249,13 +248,8 @@ fun StatsScreen(
                 }
             }
 
-            Spacer(Modifier.height(72.dp))
+            Spacer(Modifier.navigationBarsPadding().height(24.dp))
         }
-        BannerAd(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-        )
     }
 }
 

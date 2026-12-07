@@ -19,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.gokcank.triviaquiz.ads.BannerAd
 import com.gokcank.triviaquiz.data.SettingsRepository
 import com.gokcank.triviaquiz.data.ThemeMode
 import com.gokcank.triviaquiz.theme.TriviaTheme
@@ -131,13 +130,8 @@ fun SettingsScreen(
                 )
             }
 
-            Spacer(Modifier.height(72.dp))
+            Spacer(Modifier.navigationBarsPadding().height(24.dp))
         }
-        BannerAd(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-        )
     }
 }
 

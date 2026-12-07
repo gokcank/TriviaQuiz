@@ -13,7 +13,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.gokcank.triviaquiz.ads.AdsManager
 import com.gokcank.triviaquiz.data.SettingsRepository
 import com.gokcank.triviaquiz.data.ThemeMode
 import com.gokcank.triviaquiz.games.PlayGamesManager
@@ -26,7 +25,6 @@ class MainActivity : ComponentActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
 
-    AdsManager.gatherConsentAndInitialize(this)
     PlayGamesManager.init(this)
 
     enableEdgeToEdge()
