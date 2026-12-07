@@ -27,6 +27,18 @@ const val XP_PER_CORRECT_ANSWER = 10
 const val XP_PERFECT_GAME_BONUS = 50
 const val XP_DAILY_MISSION_BONUS = 100
 
+/** Oyun sonunda kazanılan toplam XP'yi (doğru cevap + tam puan + günlük görev) hesaplar. */
+fun calculateTotalGameXp(
+    correctCount: Int,
+    scorePercent: Int,
+    dailyCompletedNow: Boolean
+): Int {
+    val xpFromAnswers = correctCount.coerceAtLeast(0) * XP_PER_CORRECT_ANSWER
+    val xpFromPerfect = if (scorePercent >= 100) XP_PERFECT_GAME_BONUS else 0
+    val xpFromDaily = if (dailyCompletedNow) XP_DAILY_MISSION_BONUS else 0
+    return xpFromAnswers + xpFromPerfect + xpFromDaily
+}
+
 fun calculateLevel(totalXp: Int): PlayerLevel {
     val level = (totalXp / XP_PER_LEVEL) + 1
     val currentXp = totalXp % XP_PER_LEVEL

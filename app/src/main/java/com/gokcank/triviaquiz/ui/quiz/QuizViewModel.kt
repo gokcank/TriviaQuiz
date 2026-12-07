@@ -9,10 +9,8 @@ import com.gokcank.triviaquiz.data.FavoritesRepository
 import com.gokcank.triviaquiz.data.LocalQuestionRepository
 import com.gokcank.triviaquiz.data.SettingsRepository
 import com.gokcank.triviaquiz.data.StatsRepository
-import com.gokcank.triviaquiz.data.XP_DAILY_MISSION_BONUS
-import com.gokcank.triviaquiz.data.XP_PERFECT_GAME_BONUS
-import com.gokcank.triviaquiz.data.XP_PER_CORRECT_ANSWER
 import com.gokcank.triviaquiz.data.XpRepository
+import com.gokcank.triviaquiz.data.calculateTotalGameXp
 import com.gokcank.triviaquiz.data.model.LocalQuestion
 import com.gokcank.triviaquiz.games.GameSummary
 import com.gokcank.triviaquiz.games.PlayGamesManager
@@ -159,9 +157,11 @@ class QuizViewModel(application: Application) : AndroidViewModel(application) {
                     return@launch
                 }
                 val timerTotal = settingsRepository.timerSeconds.first()
-                // Günlük görev tamamlandıysa o günün oyunlarında tüm jokerler +1 (2 kişilik modda jokerler kapalı)
-                val bonus = if (dailyRepository.isBonusActiveToday()) 1 else 0
-                val jokerRights = if (isTwoPlayer) 0 else (if (amount >= 15) 2 else 1) + bonus
+                val jokerRights = calculateJokerRights(
+                    amount = amount,
+                    isTwoPlayer = isTwoPlayer,
+                    dailyBonusActive = dailyRepository.isBonusActiveToday()
+                )
                 quizDifficulty = difficulty
                 val quizQuestions = raw.map { it.toQuizQuestion() }
                 _state.value = QuizUiState.Playing(
@@ -423,10 +423,7 @@ class QuizViewModel(application: Application) : AndroidViewModel(application) {
             val totals = statsRepository.recordGame(current.answeredLog, current.bestStreak, scorePercent)
             val daily = dailyRepository.onGameFinished(current.answeredLog, quizDifficulty, scorePercent)
 
-            val xpFromAnswers = current.score * XP_PER_CORRECT_ANSWER
-            val xpFromPerfect = if (scorePercent >= 100) XP_PERFECT_GAME_BONUS else 0
-            val xpFromDaily = if (daily.completedNow) XP_DAILY_MISSION_BONUS else 0
-            val totalXpGained = xpFromAnswers + xpFromPerfect + xpFromDaily
+            val totalXpGained = calculateTotalGameXp(current.score, scorePercent, daily.completedNow)
             val xpGainResult = xpRepository.addXp(totalXpGained)
 
             PlayGamesManager.onGameFinished(
@@ -487,7 +484,18 @@ class QuizViewModel(application: Application) : AndroidViewModel(application) {
     }
 }
 
-// ── Extension ─────────────────────────────────────────────────────────────────
+// ── Helpers & Extension ───────────────────────────────────────────────────────
+
+/** Oyun başlangıcındaki joker hakkını (2 kişilik modda 0, günlük görevle +1) hesaplar. */
+fun calculateJokerRights(
+    amount: Int,
+    isTwoPlayer: Boolean,
+    dailyBonusActive: Boolean
+): Int {
+    if (isTwoPlayer) return 0
+    val base = if (amount >= 15) 2 else 1
+    return base + if (dailyBonusActive) 1 else 0
+}
 
 fun LocalQuestion.toQuizQuestion(): QuizQuestion {
     val all = (incorrectAnswers + correctAnswer).shuffled()
