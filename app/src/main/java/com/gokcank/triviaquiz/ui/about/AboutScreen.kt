@@ -91,7 +91,7 @@ fun AboutScreen(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TextButton(onClick = {
                     context.startActivity(Intent(Intent.ACTION_VIEW,
-                        Uri.parse("https://gokcank.vercel.app/")))
+                        Uri.parse("https://gokcank.github.io/tr")))
                 }) {
                     Text("Web", color = TriviaTheme.colors.accent, fontSize = 13.sp)
                 }

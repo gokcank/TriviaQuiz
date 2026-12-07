@@ -5,6 +5,28 @@ Bu projedeki tüm önemli değişiklikler bu dosyada belgelenmektedir.
 
 ---
 
+## [1.2.2] — December 8, 2026 / 8 Aralık 2026
+
+### 🇬🇧 English
+
+#### 🧹 Ad-Free Release & Maintenance
+
+* **Completely Ad-Free:** Removed Google AdMob SDK, UMP consent flow, banner ads, post-game interstitials, rewarded joker ads, and Advertising ID permissions.
+* **UI Spacing & About Screen:** Cleaned up reserved banner gaps with proper system navigation bar padding, and updated the developer website link to `gokcank.github.io/tr`.
+* **Privacy Policy:** Updated `PRIVACY_POLICY.md` in both English and Turkish to reflect the ad-free, offline-first architecture (Google Play Games Services & Google Fonts only).
+* **Automated Tests:** Added unit tests covering joker allocations, XP/level calculations, HTML entity decoding, and day/mission utilities.
+
+### 🇹🇷 Türkçe
+
+#### 🧹 Reklamsız Sürüm & Bakım
+
+* **Tamamen Reklamsız:** Google AdMob kütüphanesi, UMP onay akışı, alt bant reklamları, oyun sonu geçiş reklamları, ödüllü joker reklamları ve reklam kimliği izinleri tamamen kaldırıldı.
+* **Ekran Boşlukları & Hakkında Ekranı:** Reklamlar için ayrılan alt boşluklar sistem gezinme çubuğu dolgu payıyla sadeleştirildi; geliştirici web bağlantısı `gokcank.github.io/tr` adresine güncellendi.
+* **Gizlilik Politikası:** `PRIVACY_POLICY.md` dosyası reklamsız ve çevrimdışı öncelikli yapıya (yalnızca Google Play Oyun Hizmetleri ve Google Yazı Tipleri) uygun şekilde Türkçe ve İngilizce güncellendi.
+* **Otomatik Testler:** Joker hakları, XP/seviye hesaplamaları, HTML karakter çözme ve gün/görev yardımcıları için birim testleri eklendi.
+
+---
+
 ## [1.2.1] — August 26, 2026 / 26 Ağustos 2026
 
 ### 🇬🇧 English

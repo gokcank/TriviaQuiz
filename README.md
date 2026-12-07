@@ -12,7 +12,7 @@
   [![DataStore](https://img.shields.io/badge/DATASTORE-4285F4?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com/topic/libraries/architecture/datastore)
   [![Play Games Services](https://img.shields.io/badge/PLAY%20GAMES%20SERVICES-FFCA28?style=for-the-badge&logo=google&logoColor=black)](https://developers.google.com/games/services)<br>
   [![License](https://img.shields.io/badge/LICENSE-MIT-4c1?style=for-the-badge)](LICENSE)
-  [![Version](https://img.shields.io/badge/VERSION-V1.2.1-007EC6?style=for-the-badge)](https://github.com/gokcank/trivia-quiz-app)
+  [![Version](https://img.shields.io/badge/VERSION-V1.2.2-007EC6?style=for-the-badge)](https://github.com/gokcank/trivia-quiz-app)
 </div>
 
 ---
@@ -20,7 +20,7 @@
 ## 🇬🇧 English
 
 ### Overview
-**TriviaQuiz** is a modern, offline-first Android trivia game featuring a large Turkish-language question bank across 13 categories. Players can customize difficulty, question count, and timer mode, track their progress with detailed statistics, complete daily missions for bonus rewards, and compete with friends through Google Play Games achievements and leaderboards.
+**TriviaQuiz** is a modern, ad-free, offline-first Android trivia game featuring a large Turkish-language question bank across 13 categories. Players can customize difficulty, question count, and timer mode, track their progress with detailed statistics, complete daily missions for bonus rewards, and compete with friends through Google Play Games achievements and leaderboards.
 
 ### Features
 * **433 Questions Across 13 Categories:** Science & Nature, World History, Sports, Technology, Geography, Animals, Literature, and more.
@@ -57,7 +57,7 @@ All secrets (signing keys, Play Games credentials) are kept out of source contro
 ## 🇹🇷 Türkçe
 
 ### Genel Bakış
-**TriviaQuiz**, 13 kategoride geniş bir Türkçe soru bankasına sahip, modern ve çevrimdışı çalışan bir Android bilgi yarışması uygulamasıdır. Oyuncular zorluk seviyesini, soru sayısını ve süre modunu özelleştirebilir, istatistiklerini takip edebilir, günlük görevlerle bonus kazanabilir ve Google Play Games başarımları/liderlik tabloları üzerinden arkadaşlarıyla yarışabilir.
+**TriviaQuiz**, 13 kategoride geniş bir Türkçe soru bankasına sahip, tamamen reklamsız, modern ve çevrimdışı çalışan bir Android bilgi yarışması uygulamasıdır. Oyuncular zorluk seviyesini, soru sayısını ve süre modunu özelleştirebilir, istatistiklerini takip edebilir, günlük görevlerle bonus kazanabilir ve Google Play Games başarımları/liderlik tabloları üzerinden arkadaşlarıyla yarışabilir.
 
 ### Özellikler
 * **13 Kategoride 433 Soru:** Bilim & Doğa, Dünya Tarihi, Spor, Teknoloji, Coğrafya, Hayvanlar, Edebiyat ve daha fazlası.
