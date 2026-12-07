@@ -26,8 +26,8 @@ android {
         applicationId = "com.gokcank.triviaquiz"
         minSdk = 24
         targetSdk = 36
-        versionCode = 5
-        versionName = "1.2.1"
+        versionCode = 6
+        versionName = "1.2.2"
 
         // Play Games Services — kimlikler local.properties'te; yoksa özellik kendini kapatır.
         // Sayısal APP_ID meta-data'ya doğrudan yazılamaz (aapt int'e çevirir, SDK string
